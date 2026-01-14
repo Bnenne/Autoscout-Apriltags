@@ -34,6 +34,7 @@ class App(ctk.CTkToplevel):
         if file:
 
             cv2_image = cv2.imread(file)
+            cv2_image = cv2.cvtColor(cv2_image, cv2.COLOR_RGB2BGR)
 
             detections = self.detector.get_detections(cv2_image)
 
